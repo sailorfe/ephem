@@ -33,7 +33,6 @@ deliberately out of scope:
     * [examples](#examples)
     * [tutorial](#tutorial)
 - [testing](#testing)
-- [contributing](#contributing)
 - [acknowledgments](#acknowledgments)
 - [license](#license)
 
@@ -142,11 +141,6 @@ make test
 ```
 
 these tests currently focus on CLI behavior and database interactions since core calculations are handled by the Swiss Ephemeris library. more tests are planned as the project grows!
-
-<a name="contributing"></a>
-## contributing
-
-`ephem` is in early development. contributions are welcome, especially from developers with experience in astrology software, but what it *really* needs at this stage is testers. [join the humble discord server](https://discord.gg/b3vA5ZhSu2)!
 
 <a name="acknowledgments"></a>
 ## acknowledgments
