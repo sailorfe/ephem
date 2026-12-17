@@ -10,90 +10,49 @@ a minimal, opinionated astrology CLI tool
 
 </div>
 
+`ephem` is a Linux-native CLI for astrologers, built on Hellenistic tradition with electional and horary practice in mind. It generates horoscopes and monthly ephemerides from [Swiss Ephemeris 3](https://github.com/aloistr/pyswisseph3)'s compressed NASA JPL ephemerides, and stores time and geodata in a local SQLite database that can be edited as YAML files.
 
-`ephem` is a linux-native cli for astrologers, built on hellenistic tradition with electional and horary practice in mind. it generates horoscopes and monthly ephemerides with professional accuracy, and stores time and geodata in a local database that can be edited as YAML files.
+Currently supports:
 
-currently supports:
-- all 47 sidereal offsets from the [Swiss Ephemeris](https://www.astro.com/swisseph/swephprg.htm)
-- the sun, moon, and eight planets (mercury–pluto)
-- the part of fortune
-- choice of lunar node calculation method
-- clear table output for charts and ephemerides
-- graceful handling of incomplete data
+- 47 sidereal offsets
+- Sun, Moon, and eight planets (Mercury–Pluto)
+- Part of Fortune
+- True and Mean Lunar Nodes
+- Colorful [rich](https://github.com/Textualize/rich) output for charts and tables
+- Graceful handling of incomplete data
 
-deliberately out of scope:
-- house cusps and placements
-- graphical charts
-- asteroids
+Deliberately out of scope:
 
-### table of contents
+- House cusps and placements
+- Graphical charts
+- Asteroids
 
-- [installation](#installation)
-- [usage](#usage)
-    * [examples](#examples)
-    * [tutorial](#tutorial)
-- [testing](#testing)
-- [acknowledgments](#acknowledgments)
-- [license](#license)
+### Table of Contents
+
+- [Installation](#installation)
+- [Usage](#usage)
+    * [Examples](#examples)
+    * [Tutorial](#tutorial)
+- [Testing](#testing)
+- [Acknowledgments](#acknowledgments)
+- [License](#license)
 
 <a name="installation"></a>
-## installation
+## Installation
 
-### build dependencies
+`ephem` is packaged on PyPI as [ephem-cli](https://pypi.org/project/ephem-cli/), but I recommend building it from source.
 
-because [pysweph](https://github.com/sailorfe/pysweph) wraps the Swiss Ephemeris C library, you'll need to run the following:
+> [!WARNING]
+> This has only been tested on Debian 13, Alpine Linux 23, and Alpine Linux 25.
 
-- **debian-based**: `sudo update && sudo apt install build-essential python3-dev pipx`
-- **fedora/rhel**: `sudo dnf install @development-tools python3-devel pipx`
-- **arch**: `sudo pacman -Syu base-devel python python-pipx`
-- **alpine**: `doas apk add base python3-dev pipx`
-
-**note:** if you use [uv](https://astral.sh/uv), feel free to exclude pipx.
-
-### stable
-
-the stable release of `ephem` can be installed directly from [pypi](https://pypi.org/project/ephem-cli):
-
-#### global installation
-```sh
-# using pipx
-pipx install ephem-cli
-
-# using uv
-uv tool install ephem-cli
-```
-
-#### run directly
-```sh
-# run directly without installing
-uvx --from ephem-cli ephem
-```
-
-#### build from source
-```sh
-git clone https://codeberg.org/sailorfe/ephem.git
-cd ephem
-uv run ephem                        # run directly
-# or
-uv sync && uv run ephem             # for development
-```
-
-### testing
-
-you can install the current pre-release from codeberg:
-
-```
-# run pre-release directly from codeberg
-uvx --from https://codeberg.org/sailorfe/ephem ephem-cli
-
-# or install pre-release
-uv tool install ephem-cli \
-  --index https://codeberg.org/api/packages/sailorfe/pypi/simple/ \
-  --prerelease allow
-```
+1. Install your Python package manager of choice, [pipx](https://pipx.pypa.io/stable/) or [uv](https://docs.astral.sh/uv/).
+2. Clone this repository or grab its signed tarball:
+   - `git clone https://codeberg.org/sailorfe/ephem`
+   - Tarball and signature available in the [Releases](https://codeberg.org/sailorfe/ephem/releases/tag/latest) tab.
+3. `cd ephem` and build with `pipx install .` or `uv tool install .` with an optional `--editable|-e` flag.
 
 <a name="usage"></a>
-## usage
+## Usage
 
 ```sh
 ephem {now,cast,cal,data}
@@ -103,47 +62,79 @@ ephem {now,cast,cal,data}
 - `cal` to calculate monthly ephemerides
 - `data` to interact with chart database
 
-<a name="examples"></a>
-### examples
+By default, `ephem` stores its data like this:
 
-get a chart for right now:
+```
+~
+|-- .config/ephem/config.toml
+`-- .local/share/ephem
+    |-- charts/
+    |   |-- foo.yaml
+    |   `-- bar.yaml
+    `-- ephem.db
+```
+
+<a name="examples"></a>
+### Examples
+
+Print a chart for right now:
+
 ```sh
 ephem now
 ```
 
-save your location to avoid typing coordinates every time:
+Save your location to avoid typing coordinates every time:
+
 ```sh
 ephem now -y 30 -x -80 --save-config
 ```
 
-cast a chart for a specific date and time:
+Cast and save a chart for a specific date and time:
+
 ```sh
-ephem cast 1998-08-26 17:20 "Jeon Soyeon" -z Asia/Seoul -y 37.488167 -x 127.085472
+ephem cast --save 1998-08-26 17:20 "Jeon Soyeon" -z Asia/Seoul -y 37.488167 -x 127.085472
 ```
 
-get a monthly ephemeris:
+Print a monthly ephemeris:
+
 ```sh
 ephem cal 1989 dec
 ```
 
-<a name="tutorial"></a>
-### tutorial
+Manage your database:
 
-for more detailed examples, see [the ephem tutorial](https://sailorfe.codeberg.page/ephem). (i think it's pretty good.)
+```sh
+# list saved charts
+ephem data view
+
+# load a chart at index n
+ephem data load n
+
+# delete a chart at index n
+ephem data delete n
+
+# sync or create `charts/*.yaml`
+ephem data sync
+```
+
+<a name="tutorial"></a>
+### Tutorial
+
+For more detailed examples, see [the `ephem` tutorial](https://sailorfe.codeberg.page/ephem).
 
 <a name="testing"></a>
-## testing
+## Testing
 
-`ephem` has a test suite. run it with:
+`ephem` has a test suite. Run it with:
 
 ```sh
 make test
 ```
 
-these tests currently focus on CLI behavior and database interactions since core calculations are handled by the Swiss Ephemeris library. more tests are planned as the project grows!
+These tests currently focus on CLI behavior and database interactions since core calculations are handled by the Swiss Ephemeris.
 
 <a name="acknowledgments"></a>
-## acknowledgments
+## Acknowledgments
 
 `ephem` draws inspiration from:
 
@@ -154,6 +145,6 @@ these tests currently focus on CLI behavior and database interactions since core
 - *Astrological Chart Calculations* by Bruce Scofield
 
 <a name="license"></a>
-## license
+## License
 
-licensed under AGPL v3 per the Swiss Ephemeris; see [LICENSE](./LICENSE) file for details.
+Licensed under AGPL v3 per the Swiss Ephemeris. See [LICENSE](./LICENSE) file for details.
