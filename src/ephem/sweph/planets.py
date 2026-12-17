@@ -1,4 +1,4 @@
-import swisseph as swe
+import swisseph3 as swe
 from ephem.utils.signs import sign_from_index
 from ephem.constants import OBJECTS, SIGNS
 from ephem.models import Position

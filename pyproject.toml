@@ -13,13 +13,13 @@ description = "A minimal and configurable astrology CLI"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "pysweph>=2.10.3.5",
+    "pyswisseph3>=3.2.0",
     "pyyaml",
     "rich",
     "tomli_w",
 ]
 authors = [
-    {name = "sailorfe", email = "sailorf@proton.me"}
+    {name = "kdlr", email = "kathryn@kdlr.dev"}
 ]
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]

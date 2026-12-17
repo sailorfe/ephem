@@ -7,7 +7,7 @@ from ephem.constants import OBJECTS, AYANAMSAS, SIGNS
 from ephem.sweph import get_planets, build_horoscope
 from ephem.utils.signs import sign_from_index
 from ephem.utils.year import validate_year
-import swisseph as swe
+import swisseph3 as swe
 
 
 def get_sidereal_time(jd):

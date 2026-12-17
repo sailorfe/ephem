@@ -1,4 +1,4 @@
-import swisseph as swe
+import swisseph3 as swe
 from ephem.models import Sign, CelestialObject
 
 SIGNS = {

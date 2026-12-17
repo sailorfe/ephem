@@ -1,6 +1,6 @@
 from datetime import datetime, timezone, timedelta
 import re
-import swisseph as swe
+import swisseph3 as swe
 
 
 def parse_shift_to_timedelta(shift_str):
