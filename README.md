@@ -40,16 +40,30 @@ Deliberately out of scope:
 <a name="installation"></a>
 ## Installation
 
-`ephem` is packaged on PyPI as [ephem-cli](https://pypi.org/project/ephem-cli/), but I recommend building it from source.
+### Build from source (recommended)
 
-> [!WARNING]
+> ![WARNING]
 > This has only been tested on Debian 13, Alpine Linux 23, and Alpine Linux 25.
 
 1. Install your Python package manager of choice, [pipx](https://pipx.pypa.io/stable/) or [uv](https://docs.astral.sh/uv/).
 2. Clone this repository or grab its signed tarball:
    - `git clone https://codeberg.org/sailorfe/ephem`
-   - Tarball and signature available in the [Releases](https://codeberg.org/sailorfe/ephem/releases/tag/latest) tab.
-3. `cd ephem` and build with `pipx install .` or `uv tool install .` with an optional `--editable|-e` flag.
+   - Tarball and signature available in the [Releases](https://codeberg.org/sailorfe/ephem/releases) tab. Verify it with [my GPP key](https://codeberg.org/sailorfe.gpg).
+3. `cd ephem` and build with `pipx install .` or `uv tool install .`.
+
+### Packages
+
+`ephem` is on the PyPI as `ephem-cli`, and [distributed on Codeberg](https://codeberg.org/sailorfe/-/packages/pypi/ephem-cli).
+
+```sh
+# from PyPI
+pipx install ephem-cli
+uv tool install ephem-cli
+
+# from Codeberg
+pipx install --index-url https://codeberg.org/api/packages/sailorfe/pypi/simple/ ephem-cli
+uv tool install --index-url https://codeberg.org/api/packages/sailorfe/pypi/simple/ ephem-cli
+```
 
 <a name="usage"></a>
 ## Usage
@@ -116,7 +130,6 @@ ephem data delete n
 # sync or create `charts/*.yaml`
 ephem data sync
 ```
-
 <a name="tutorial"></a>
 ### Tutorial
 
