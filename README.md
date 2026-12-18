@@ -48,7 +48,7 @@ Deliberately out of scope:
 1. Install your Python package manager of choice, [pipx](https://pipx.pypa.io/stable/) or [uv](https://docs.astral.sh/uv/).
 2. Clone this repository or grab its signed tarball:
    - `git clone https://codeberg.org/sailorfe/ephem`
-   - Tarball and signature available in the [Releases](https://codeberg.org/sailorfe/ephem/releases) tab. Verify it with [my GPP key](https://codeberg.org/sailorfe.gpg).
+   - Tarball and signature available in the [Releases](https://codeberg.org/sailorfe/ephem/releases) tab. Verify it with [my GPG key](https://codeberg.org/sailorfe.gpg).
 3. `cd ephem` and build with `pipx install .` or `uv tool install .`.
 
 ### Packages
